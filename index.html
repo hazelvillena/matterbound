@@ -3,21 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#F2F0E9">
+<meta name="theme-color" content="#EDF0EF">
 <meta name="description" content="Matterbound is exploring verification infrastructure for AI-generated spatial work, starting with real estate development feasibility.">
 <title>Matterbound</title>
 <style>
   :root{
     color-scheme:light;
-    --paper:#f2f0e9;
-    --ink:#222321;
-    --muted:#66675f;
-    --line:#d2d0c7;
+    --paper:#edf0ef;
+    --ink:#202a29;
+    --muted:#65716e;
+    --line:#cdd6d2;
     --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
   }
   *{box-sizing:border-box}
   html,body{margin:0;min-height:100%}
-  body{font-family:var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+  body{font-family:var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;isolation:isolate;position:relative;overflow-x:hidden}
+  .halftone{position:fixed;inset:0;z-index:-1;pointer-events:none;--halo-x:83vw;--halo-y:27vh;background-image:radial-gradient(circle,rgba(38,69,65,.4) .8px,transparent 1.2px);background-size:8px 8px;opacity:.45;mask-image:radial-gradient(ellipse 440px 340px at var(--halo-x) var(--halo-y),#000 0%,rgba(0,0,0,.56) 34%,rgba(0,0,0,.16) 58%,transparent 85%);-webkit-mask-image:radial-gradient(ellipse 440px 340px at var(--halo-x) var(--halo-y),#000 0%,rgba(0,0,0,.56) 34%,rgba(0,0,0,.16) 58%,transparent 85%)}
+  @media(max-width:760px){.halftone{--halo-x:95vw;--halo-y:18vh;opacity:.28;background-size:7px 7px}}
   a{color:inherit;text-decoration:none}
   a:hover{text-decoration:underline;text-underline-offset:4px}
   a:focus-visible{outline:2px solid currentColor;outline-offset:5px}
@@ -57,25 +59,35 @@
 </style>
 </head>
 <body>
+  <div class="halftone" aria-hidden="true"></div>
   <div class="page">
     <header>
       <span class="name">matterbound</span>
     </header>
     <main>
       <h1>AI should answer<br>to reality.</h1>
-      <p class="belief">We believe the future of design lies in how people and computers work together. Matterbound is exploring the verification layer that makes AI-generated spatial work reliable enough to inform decisions in the physical world.</p>
+      <p class="belief">AI can generate convincing designs, but that does not mean they can work in the real world. Matterbound is exploring how to verify AI-generated designs against real constraints, combining computational checks with human expertise.</p>
       <section class="starting-point" aria-labelledby="starting-point">
         <p class="label">Where we're starting</p>
         <div>
-          <h2 id="starting-point">Development feasibility.</h2>
-          <p class="copy">For real estate developers, the first question is whether a site is worth pursuing. We're exploring how to test AI-assisted feasibility studies against site constraints and spatial quantities, surface uncertain assumptions for expert review, and fit those findings into the workflows teams already use.</p>
+          <h2 id="starting-point">Before we build.</h2>
+          <p class="copy">We're starting with teams making early decisions about what gets built. In site feasibility, that means checking whether a proposed building fits within its allowable envelope, whether the floor areas are accurate, and what needs expert review before committing to design.</p>
         </div>
       </section>
     </main>
     <footer>
-      <p>Hazel Villena, design technologist &amp; Gabriela Yaulli, data scientist.<br>Currently in research and prototyping.</p>
-      <a class="contact" href="https://hazelvillena.com" target="_blank" rel="noopener noreferrer">Get in touch</a>
+      <p>Currently in research and prototyping.</p>
     </footer>
   </div>
+<script>
+  (()=>{
+    const layer=document.querySelector(".halftone");
+    if(!layer||!window.matchMedia("(pointer: fine)").matches||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    let x=window.innerWidth*.83,y=window.innerHeight*.27,tx=x,ty=y,frame=0;
+    const render=()=>{x+=(tx-x)*.075;y+=(ty-y)*.075;layer.style.setProperty("--halo-x",x.toFixed(1)+"px");layer.style.setProperty("--halo-y",y.toFixed(1)+"px");if(Math.abs(tx-x)+Math.abs(ty-y)>.25)frame=requestAnimationFrame(render);else frame=0;};
+    window.addEventListener("pointermove",event=>{tx=event.clientX;ty=event.clientY;if(!frame)frame=requestAnimationFrame(render);},{passive:true});
+    document.documentElement.addEventListener("pointerleave",()=>{tx=window.innerWidth*.83;ty=window.innerHeight*.27;if(!frame)frame=requestAnimationFrame(render);});
+  })();
+</script>
 </body>
 </html>
