@@ -29,7 +29,7 @@
   header{padding:37px 0 0}
   .name{display:inline-block;font-size:25px;line-height:1.15;letter-spacing:-1.35px;font-weight:550}
   main{flex:1;padding:clamp(72px,11vh,150px) 0 70px}
-  h1{margin:0;font-size:clamp(56px,7.7vw,106px);font-weight:500;line-height:.98;letter-spacing:-.065em}
+  h1{margin:0;text-wrap:balance;font-size:clamp(56px,7vw,96px);font-weight:500;line-height:.98;letter-spacing:-.065em}
   .belief{font-size:clamp(19px,2.1vw,25px);line-height:1.43;letter-spacing:-.025em;max-width:650px;margin:37px 0 0}
   .starting-point{margin-top:clamp(58px,9vh,106px);display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,2fr);gap:50px;border-top:1px solid var(--line);padding-top:27px}
   .label{font-size:13px;line-height:1.5;color:var(--muted);margin:5px 0 0}
@@ -67,13 +67,13 @@
       <span class="name">matterbound</span>
     </header>
     <main>
-      <h1>Can AI design well<br>under real constraints?</h1>
-      <p class="belief">We’re building tests for software teams working on AI-powered building design. Our goal is to show teams what each update improves and what it breaks before it reaches architects.</p>
+      <h1>How do we know when AI<br>is getting better at design?</h1>
+      <p class="belief">Matterbound is developing tests that combine geometric checks with expert judgment to evaluate how AI designs for the physical world.</p>
       <section class="starting-point" aria-labelledby="starting-point">
-        <p class="label">An example</p>
+        <p class="label">Where we’re starting</p>
         <div>
-          <h2 id="starting-point">Can AI fit one more apartment?</h2>
-          <p class="copy">The corridor must stay the same width, and residents need privacy. Software checks the width. An architect reviews the new sightlines. Can a neighbor now see straight into a bedroom?</p>
+          <h2 id="starting-point">AI-powered building design.</h2>
+          <p class="copy">We’re building a way for software teams to compare two versions of an AI design tool on the same brief. Before each release, they can see which requirements each version meets and where architects would revise the design.</p>
         </div>
       </section>
     </main>
